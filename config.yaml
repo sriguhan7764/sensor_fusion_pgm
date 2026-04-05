@@ -1,0 +1,40 @@
+data:
+  base_path: "data/euroc"
+  sequence: "V1_01_easy"
+  imu_file: "imu0_data.csv"
+  groundtruth_file: "groundtruth_data.csv"
+  subsample_rate: 5
+
+sensor_simulation:
+  camera_base_std: 0.05
+  imu_base_std: 0.01
+  gps_base_std: 0.4
+  depth_base_std: 0.08
+  gps_outage_start: 300
+  gps_outage_end: 500
+  camera_degradation_start: 600
+  camera_degradation_end: 700
+
+particle_filter:
+  n_particles: 500
+  process_noise_pos: 0.05
+  process_noise_vel: 0.30
+  ess_threshold: 0.5
+
+reliability_model:
+  hidden_layers: [32, 16]
+  activation: "relu"
+  max_iter: 500
+  train_ratio: 0.7
+  random_state: 42
+  label_scales:
+    camera: 0.3
+    imu: 0.5
+    gps: 1.0
+    depth: 0.3
+
+evaluation:
+  rpe_delta: 1
+  save_plots: true
+  plot_dpi: 300
+  results_dir: "results/"
